@@ -188,7 +188,7 @@ update();
   if(!pin){deputyStatus.textContent='أدخلي الرقم السري.';return;}
   deputyStatus.textContent='جارٍ التحقق...';
   const {data,error}=await c.rpc('deputy_get_totals',{p_pin:pin});
-  if(error){deputyStatus.textContent='تعذر التحقق أو جلب الإجمالي. راجعي إعداد قاعدة البيانات.';return;}
+  if(error){console.error('Deputy RPC error:',error);deputyStatus.textContent='تعذر الدخول: '+(error.message||'خطأ غير معروف')+(error.code?' | الرمز: '+error.code:'')+(error.details?' | التفاصيل: '+error.details:'')+(error.hint?' | التلميح: '+error.hint:'');return;}
   if(!data||data.ok!==true){deputyStatus.textContent='الرقم السري غير صحيح.';return;}
   aggregateRows=(data.requests||[]).map(r=>({requester:r.requester,quantities:r.quantities||{}}));
   showAggregate();
