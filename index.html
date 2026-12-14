@@ -1,7 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نموذج طلب التجهيزات المدرسية</title><style>
 :root{font-family:Tahoma,Arial,sans-serif;color:#17352d;background:#f4f8f6}body{max-width:1050px;margin:20px auto;padding:16px}header,.card{background:white;border:1px solid #d5e5dd;border-radius:12px;padding:20px;margin-bottom:15px}h1{margin:0 0 8px;color:#116449}h2{color:#116449;font-size:20px}label{cursor:pointer}input[type=text],input[type=password]{padding:11px;width:min(100%,420px);box-sizing:border-box;border:1px solid #a4b6ac;border-radius:7px;font-size:16px}input[type=checkbox]{width:19px;height:19px;accent-color:#087b58;vertical-align:middle}input[type=number]{width:90px;box-sizing:border-box;padding:9px;border:1px solid #9baea5;border-radius:6px;font-size:16px;text-align:center} .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.group{background:#eef8f2;border-radius:8px;padding:12px}table{border-collapse:collapse;width:100%;background:white}th,td{border:1px solid #d6dfda;padding:9px;text-align:right}th{background:#e6f3eb}td:first-child{width:65px}td:last-child{width:115px;background:#d2f5df;color:#075c32;font-weight:800}#printArea td:last-child{background:#d2f5df;color:#075c32;font-weight:800}section{margin:22px 0}.total{font-size:19px;background:#e4f4eb;padding:15px;border-radius:9px}button{border:0;background:#087b58;color:white;border-radius:7px;padding:12px 18px;cursor:pointer;font-size:16px;margin:5px 0 5px 8px}button.secondary{background:#526b61}.muted{color:#60766a;font-size:13px}.error{color:#a02222}.tabbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabbar button[aria-selected="true"]{background:#064b37}.report-page[hidden]{display:none}#printArea{display:none}@media(max-width:600px){body{padding:8px;margin:0}header,.card{padding:12px}td,th{padding:6px;font-size:13px}input[type=number]{width:65px}}@media print{@page{size:A4;margin:12mm}body{margin:0;padding:0;max-width:none;color:black;background:white}#formArea{display:none!important}#printArea{display:block!important}#printArea h1{text-align:center;color:black;font-size:20px}#printArea h2{color:black;font-size:16px;margin:15px 0 6px}#printArea table{font-size:11px}#printArea th,#printArea td{padding:5px;border:1px solid #555}#printArea td:last-child{background:#d2f5df!important;color:#075c32!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printArea thead{display:table-header-group}#printArea tr{break-inside:avoid}#printArea section{break-inside:avoid-page;margin:12px 0}#printArea .grand{border:2px solid #333;padding:10px;margin-top:15px}}
-#sideDeputyReports{position:fixed;right:0;top:38%;z-index:9999;writing-mode:vertical-rl;text-orientation:mixed;border-radius:10px 0 0 10px;padding:18px 12px;box-shadow:0 2px 10px #0002;font-weight:bold}
-</style></head><body><button type="button" id="sideDeputyReports" aria-label="فتح تقارير الوكيلة">تقارير الوكيلة</button><div id="formArea"><header><h1>نموذج طلب التجهيزات المدرسية</h1><p>اختاري الأقسام المطلوبة، ثم أدخلي العدد أمام كل صنف. تبقى الكمية صفرًا عند عدم الحاجة للصنف.</p><label for="requester"><b>اسم صاحبة الطلب (إلزامي لتأكيد الإرسال)</b></label><br><input id="requester" type="text" required placeholder="اكتبي اسمك لتأكيد إرسال الطلب" maxlength="150"></header><div class="card" id="deputyCard"><h2>تقارير الوكيلة</h2><p class="muted">عرض إجمالي الطلبات وتفاصيل كل معلمة دون تسجيل دخول.</p><button type="button" id="openReports">فتح التقارير</button><p id="reportStatus" role="status" aria-live="polite"></p><div id="deputyReports" hidden><div class="tabbar" role="tablist" aria-label="تقارير الوكيلة"><button type="button" id="summaryTab" role="tab" aria-selected="true">الإجمالي</button><button type="button" id="detailsTab" role="tab" aria-selected="false">التفاصيل</button><button type="button" id="refreshReports" class="secondary">تحديث التقارير</button></div><div id="summaryPage" class="report-page" role="tabpanel"><div id="summaryView"></div></div><div id="detailsPage" class="report-page" role="tabpanel" hidden><div id="detailsView"></div></div><button type="button" id="printReport">طباعة التقرير الحالي</button></div></div><div class="card"><h2>اختيار الأقسام</h2><div class="groups" id="groups"></div></div><div class="card" id="sections"><p class="muted">اختاري قسمًا أو أكثر لعرض الأصناف.</p></div><div class="card"><div class="total">عدد الأصناف ذات الكمية الموجبة: <b id="count">0</b></div><button type="button" id="cloudSave">إرسال الطلب</button><p id="cloudStatus" role="status" aria-live="polite"></p><button type="button" id="print">طباعة الطلب</button><p id="message" class="error" role="status"></p></div></div><div id="printArea"></div>
+</style></head><body><div id="formArea"><header><h1>نموذج طلب التجهيزات المدرسية</h1><p>اختاري الأقسام المطلوبة، ثم أدخلي العدد أمام كل صنف. تبقى الكمية صفرًا عند عدم الحاجة للصنف.</p><label for="requester"><b>اسم صاحبة الطلب (إلزامي لتأكيد الإرسال)</b></label><br><input id="requester" type="text" required placeholder="اكتبي اسمك لتأكيد إرسال الطلب" maxlength="150"></header><div class="card" id="deputyCard"><h2>تقارير الوكيلة</h2><p class="muted">عرض إجمالي الطلبات وتفاصيل كل معلمة دون تسجيل دخول.</p><button type="button" id="openReports">فتح التقارير</button><p id="reportStatus" role="status" aria-live="polite"></p><div id="deputyReports" hidden><div class="tabbar" role="tablist" aria-label="تقارير الوكيلة"><button type="button" id="summaryTab" role="tab" aria-selected="true">الإجمالي</button><button type="button" id="detailsTab" role="tab" aria-selected="false">التفاصيل</button><button type="button" id="refreshReports" class="secondary">تحديث التقارير</button></div><div id="summaryPage" class="report-page" role="tabpanel"><div id="summaryView"></div></div><div id="detailsPage" class="report-page" role="tabpanel" hidden><div id="detailsView"></div></div><button type="button" id="printReport">طباعة التقرير الحالي</button></div></div><div class="card"><h2>اختيار الأقسام</h2><div class="groups" id="groups"></div></div><div class="card" id="sections"><p class="muted">اختاري قسمًا أو أكثر لعرض الأصناف.</p></div><div class="card"><div class="total">عدد الأصناف ذات الكمية الموجبة: <b id="count">0</b></div><button type="button" id="cloudSave">إرسال الطلب</button><p id="cloudStatus" role="status" aria-live="polite"></p><button type="button" id="print">طباعة الطلب</button><p id="message" class="error" role="status"></p></div></div><div id="printArea"></div>
 <script>
 const groups=[
 ['الأثاث المكتبي',14,39],[ 'أثاث غرف المعلمين',40,46],['العيادة الصحية',47,53],['مركز مصادر التعلم',54,65],['مختبرات العلوم',66,82],['معمل الحاسب',83,86],['الصالات الرياضية',87,120]
@@ -156,83 +155,48 @@ update();
 (()=>{
  const status=document.getElementById('cloudStatus');
  const reportStatus=document.getElementById('reportStatus');
- let client=null;
- function getClient(){
-  if(client)return client;
-  const c=window.SCHOOL_CLOUD_CONFIG;
-  if(!c||!c.url||!c.publishableKey){
-   status.textContent='الحفظ الإلكتروني غير مفعّل بعد. تأكدي من إعداد ملف cloud-config.js.';
-   reportStatus.textContent='تعذر الاتصال: إعدادات cloud-config.js غير مكتملة.';
-   return null;
-  }
-  // الاتصال بـ Supabase REST مباشرة دون تحميل مكتبة من CDN خارجي.
-  const baseUrl=c.url.replace(/\/+$/,'');
-  const headers={
-   apikey:c.publishableKey,
-   Authorization:'Bearer '+c.publishableKey,
-   'Content-Type':'application/json'
-  };
-  async function parseResponse(response){
-   const raw=await response.text();
-   let data=null;
-   if(raw){try{data=JSON.parse(raw);}catch(_){data=raw;}}
-   if(!response.ok){
-    const message=(data&&typeof data==='object'&&(data.message||data.msg||data.error_description))||
-     (typeof data==='string'?data:'HTTP '+response.status+' '+response.statusText);
-    return {data:null,error:{message,code:data&&data.code,details:data&&data.details,hint:data&&data.hint,status:response.status}};
-   }
-   return {data,error:null};
-  }
-  client={
-   rpc:async(name,args)=>{
-    try{
-     const response=await fetch(baseUrl+'/rest/v1/rpc/'+encodeURIComponent(name),{
-      method:'POST',headers,body:JSON.stringify(args||{})
-     });
-     return await parseResponse(response);
-    }catch(error){return {data:null,error:{message:error.message||'Network request failed'}};}
-   },
-   from:(table)=>({
-    insert:async(record)=>{
-     try{
-      const response=await fetch(baseUrl+'/rest/v1/'+encodeURIComponent(table),{
-       method:'POST',headers:{...headers,Prefer:'return=minimal'},body:JSON.stringify(record)
-      });
-      return await parseResponse(response);
-     }catch(error){return {error:{message:error.message||'Network request failed'}};}
-    }
-   })
-  };
-  return client;
+ const endpoint=window.SCHOOL_CLOUD_CONFIG?.webAppUrl;
+ let requestId=0;
+ function callApi(params){
+  return new Promise((resolve,reject)=>{
+   if(!endpoint){reject(new Error('رابط Google Apps Script غير مضبوط.'));return;}
+   const callback='schoolApiCallback_'+(++requestId);
+   const script=document.createElement('script');
+   const timeout=setTimeout(()=>{cleanup();reject(new Error('انتهت مهلة الاتصال.'));},20000);
+   function cleanup(){clearTimeout(timeout);delete window[callback];script.remove();}
+   window[callback]=(result)=>{cleanup();resolve(result);};
+   script.onerror=()=>{cleanup();reject(new Error('تعذر الاتصال بخدمة Google Sheets.'))};
+   const query=new URLSearchParams({...params,callback});
+   script.src=endpoint+(endpoint.includes('?')?'&':'?')+query.toString();
+   document.body.appendChild(script);
+  });
  }
  document.getElementById('cloudSave').addEventListener('click',async()=>{
-  const c=getClient();if(!c)return;
   const requester=document.getElementById('requester').value.trim();
   if(requester.length<2){status.textContent='أدخلي اسمك لتأكيد إرسال الطلب.';document.getElementById('requester').focus();return;}
   if(chosen.size===0){status.textContent='اختاري قسمًا واحدًا على الأقل قبل إرسال الطلب.';document.getElementById('groups').scrollIntoView({behavior:'smooth'});return;}
   const button=document.getElementById('cloudSave');button.disabled=true;button.textContent='جارٍ إرسال الطلب...';status.textContent='';
-  const quantities={};
-  for(const [id,n] of qty) quantities[id]=chosen.has(groups.findIndex(g=>id>=g[1]&&id<=g[2]))?n:0;
-  const {error}=await c.from('school_requests').insert({requester,quantities});
-  button.disabled=false;button.textContent='إرسال الطلب';
-  if(error){status.textContent='تعذر إرسال الطلب: '+error.message;}
-  else{status.textContent='تم إرسال طلبك بنجاح. شكرًا لك.';document.getElementById('requester').value='';}
+  const quantities={},itemNames={};
+  for(const [id,n] of qty){const active=chosen.has(groups.findIndex(g=>id>=g[1]&&id<=g[2]));quantities[id]=active?n:0;itemNames[id]=names[id-14];}
+  try{
+   const result=await callApi({action:'submit',payload:JSON.stringify({requester,quantities,itemNames})});
+   if(!result||result.ok!==true)throw new Error(result?.error||'لم يتم تأكيد حفظ الطلب.');
+   status.textContent='تم إرسال طلبك بنجاح. شكرًا لك.';document.getElementById('requester').value='';
+  }catch(error){status.textContent='تعذر إرسال الطلب: '+(error.message||'خطأ غير معروف');}
+  finally{button.disabled=false;button.textContent='إرسال الطلب';}
  });
  async function loadReports(){
-  const c=getClient();if(!c)return;
-  const button=document.getElementById('openReports');button.disabled=true;
-  reportStatus.textContent='جارٍ تحميل التقارير...';
-  const {data,error}=await c.rpc('school_equipment_public_report',{});
-  button.disabled=false;
-  if(error){reportStatus.textContent='تعذر تحميل التقارير: '+(error.message||'خطأ غير معروف');return;}
-  if(!data||data.ok!==true){reportStatus.textContent='لم تصل بيانات التقارير بالشكل المتوقع.';return;}
-  aggregateRows=(data.requests||[]).map(r=>({requester:r.requester,quantities:r.quantities||{}}));
-  showAggregate();reportStatus.textContent='تم تحديث التقارير. عدد الطلبات: '+aggregateRows.length;
-  document.getElementById('deputyReports').scrollIntoView({behavior:'smooth'});
+  const button=document.getElementById('openReports');button.disabled=true;reportStatus.textContent='جارٍ تحميل التقارير...';
+  try{
+   const data=await callApi({action:'report'});
+   if(!data||data.ok!==true)throw new Error(data?.error||'لم تصل بيانات التقارير بالشكل المتوقع.');
+   aggregateRows=(data.requests||[]).map(r=>({requester:r.requester,quantities:r.quantities||{}}));
+   showAggregate();reportStatus.textContent='تم تحديث التقارير. عدد الطلبات: '+aggregateRows.length;
+   document.getElementById('deputyReports').scrollIntoView({behavior:'smooth'});
+  }catch(error){reportStatus.textContent='تعذر تحميل التقارير: '+(error.message||'خطأ غير معروف');}
+  finally{button.disabled=false;}
  }
  document.getElementById('openReports').addEventListener('click',loadReports);
- document.getElementById('sideDeputyReports').addEventListener('click',()=>{document.getElementById('deputyCard').scrollIntoView({behavior:'smooth'});document.getElementById('openReports').click();});
  document.getElementById('refreshReports').addEventListener('click',loadReports);
-
 })();
 </script></body></html>

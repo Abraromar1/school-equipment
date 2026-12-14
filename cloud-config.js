@@ -1,4 +1,3 @@
 window.SCHOOL_CLOUD_CONFIG = {
-  url: 'https://jiqzrwbwknjkgpnypoke.supabase.co',
-  publishableKey: 'sb_publishable_EAyqeEE9z5xalTV2rQAQMg_WSdZWF0u'
+  webAppUrl: 'https://script.google.com/macros/s/AKfycbzdFcCCZ7d1T0kyHjdafLMF6Yj3nvWXRwgtUomSza3DisEvNVZPZC6GuaG-ilIeILoy/exec'
 };
