@@ -177,7 +177,15 @@ update();
   if(chosen.size===0){status.textContent='اختاري قسمًا واحدًا على الأقل قبل إرسال الطلب.';document.getElementById('groups').scrollIntoView({behavior:'smooth'});return;}
   const button=document.getElementById('cloudSave');button.disabled=true;button.textContent='جارٍ إرسال الطلب...';status.textContent='';
   const quantities={},itemNames={};
-  for(const [id,n] of qty){const active=chosen.has(groups.findIndex(g=>id>=g[1]&&id<=g[2]));quantities[id]=active?n:0;itemNames[id]=names[id-14];}
+  // Send only positive quantities from selected sections to keep the JSONP URL short.
+  for(const [id,n] of qty){
+   const active=chosen.has(groups.findIndex(g=>id>=g[1]&&id<=g[2]));
+   if(active && Number(n)>0){quantities[id]=Number(n);itemNames[id]=names[id-14];}
+  }
+  if(Object.keys(quantities).length===0){
+   status.textContent='أدخلي كمية موجبة لصنف واحد على الأقل قبل الإرسال.';
+   button.disabled=false;button.textContent='إرسال الطلب';return;
+  }
   try{
    const result=await callApi({action:'submit',payload:JSON.stringify({requester,quantities,itemNames})});
    if(!result||result.ok!==true)throw new Error(result?.error||'لم يتم تأكيد حفظ الطلب.');
